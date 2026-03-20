@@ -1,0 +1,14 @@
+{
+  "name": "@outlawdesigns/armorysdk",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "SDK for Armory Service",
+  "dependencies": {
+    "@outlawdesigns/db-record": "^1.1.0"
+  }
+}
