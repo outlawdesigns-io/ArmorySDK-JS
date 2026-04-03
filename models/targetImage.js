@@ -13,13 +13,13 @@ class TargetImage extends Record{
   constructor(id){
     super(TargetImage.database,TargetImage.table,TargetImage.primaryKey,id);
     this.publicKeys = [
-      'Id','ShootId','BinaryData', 'User'
+      'Id','Shoot','BinaryData', 'User'
     ];
   }
   static async getByShootId(shootId){
     let records = [];
     let model = new TargetImage();
-    let ids = await model.db.table(model.table).select(model.primaryKey).where('ShootId = ' + shootId).execute();
+    let ids = await model.db.table(model.table).select(model.primaryKey).where('Shoot = ?', [shootId]).execute();
     for(let id in ids){
       let obj = await new TargetImage(ids[id][model.primaryKey]).init();
       records.push(obj.getPublicProperties());

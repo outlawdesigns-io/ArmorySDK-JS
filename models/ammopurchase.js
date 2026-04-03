@@ -62,7 +62,7 @@ class AmmoPurchase extends Record{
   static async getAwaitingReceipt(user){
     let records = [];
     let purchase = new AmmoPurchase();
-    let ids = await purchase.db.table(purchase.table).select(purchase.primaryKey).where('DateReceived is null').andWhere('User = ' + user).execute();
+    let ids = await purchase.db.table(purchase.table).select(purchase.primaryKey).where('DateReceived is null').andWhere('User = ?', [user]).execute();
     for(let id in ids){
       let obj = await new AmmoPurchase(ids[id][purchase.primaryKey]).init();
       records.push(obj.getPublicProperties());
